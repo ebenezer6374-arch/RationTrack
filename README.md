@@ -1,7 +1,7 @@
 # RationTrack
 
 Ration quota, stock and complaint tracking. Spring Boot 3 + React + PostgreSQL, served as one app.
-This is a portfolio/demo project, not connected to any government system. Do not store real ration card or Aadhaar data.
+This is a portfolio or demo project, not connected to any government system. Do not store real ration card or Aadhaar data.
 
 | Role | Can do |
 |---|---|
@@ -45,5 +45,3 @@ All except login need `Authorization: Bearer <token>`.
 | GET | /api/dashboard | officer |
 | POST | /api/shops, /api/users | officer |
 
-## Not built yet
-Password change, login rate limiting, pagination, editing or deleting records. Add these before any real use.
