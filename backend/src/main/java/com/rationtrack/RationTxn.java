@@ -8,7 +8,9 @@ public class RationTxn {
     @ManyToOne public AppUser cardholder;
     @ManyToOne public Shop shop;
     @ManyToOne public Item item;
-    @ManyToOne public AppUser issuedBy;
+    @ManyToOne
+    @JoinColumn(name = "issued_by")
+    public AppUser issuedBy;
     public BigDecimal quantity;
     public Instant createdAt = Instant.now();
 }
