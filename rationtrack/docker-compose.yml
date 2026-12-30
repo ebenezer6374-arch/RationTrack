@@ -1,0 +1,15 @@
+# Local use only
+services:
+  db:
+    image: postgres:16
+    environment: { POSTGRES_PASSWORD: postgres, POSTGRES_DB: rationtrack }
+    healthcheck: { test: ["CMD", "pg_isready", "-U", "postgres"], interval: 3s, retries: 20 }
+  app:
+    build: .
+    ports: ["8080:8080"]
+    depends_on: { db: { condition: service_healthy } }
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/rationtrack
+      JWT_SECRET: local-only-secret-change-me-0123456789
+      DEMO_DATA: "true"
+      ADMIN_PASSWORD: officer-local-pass
